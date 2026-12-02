@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1760" viewBox="0 0 1800 1760" role="img" aria-labelledby="title description">
+  <title id="title">Battle Arena – klassdiagram</title>
+  <desc id="description">Lättläst klassdiagram med projektets klasser, deras viktigaste ansvar och relationerna mellan dem.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#334155"/>
+    </marker>
+    <marker id="triangle" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L14 8 L1 15 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #475569; }
+      .section { font-size: 16px; font-weight: 700; letter-spacing: 1px; fill: #475569; }
+      .name { font-size: 21px; font-weight: 700; }
+      .stereotype { font-size: 15px; font-weight: 600; fill: #475569; }
+      .body { font-size: 16px; }
+      .relation { font-size: 15px; font-weight: 600; fill: #334155; }
+      .card { stroke-width: 2.5; rx: 14; }
+      .divider { stroke: #64748b; stroke-opacity: .45; stroke-width: 1.4; }
+      .use { fill: none; stroke: #334155; stroke-width: 2.4; marker-end: url(#arrow); }
+      .inherit { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#triangle); }
+      .implements { fill: none; stroke: #334155; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#triangle); }
+      .guide { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1760" fill="#ffffff"/>
+  <text x="900" y="48" text-anchor="middle" class="title">Battle Arena – klassdiagram</text>
+  <text x="900" y="78" text-anchor="middle" class="subtitle">Klasserna är grupperade efter ansvar. Läs varje ruta uppifrån: namn, data och viktiga metoder.</text>
+
+  <!-- Section labels -->
+  <text x="75" y="128" class="section">PROGRAMFLÖDE</text>
+  <text x="75" y="450" class="section">KARAKTÄRER OCH SPELREGLER</text>
+  <text x="75" y="1210" class="section">MATCHRESULTAT</text>
+  <text x="75" y="1420" class="section">NÄTVERK OCH HISTORIK</text>
+
+  <!-- Relationships behind the cards -->
+  <path class="use" d="M900 205 L900 250"/>
+  <text x="916" y="235" class="relation">startar match</text>
+
+  <path class="use" d="M1150 340 L1280 340"/>
+  <text x="1215" y="326" text-anchor="middle" class="relation">använder enum</text>
+
+  <path class="use" d="M900 440 L900 500"/>
+  <text x="916" y="478" class="relation">använder</text>
+
+  <path class="use" d="M700 185 L510 270"/>
+  <text x="575" y="222" text-anchor="middle" class="relation">Main väljer dator-karaktär</text>
+  <path class="use" d="M640 315 L510 315"/>
+  <text x="575" y="300" text-anchor="middle" class="relation">Game anropar</text>
+
+  <path class="implements" d="M1150 620 L1280 620"/>
+  <text x="1215" y="606" text-anchor="middle" class="relation">implementerar</text>
+
+  <!-- Inheritance: each child points directly to Character -->
+  <path class="inherit" d="M300 980 L300 915 L650 915 L650 840"/>
+  <path class="inherit" d="M900 980 L900 840"/>
+  <path class="inherit" d="M1500 980 L1500 915 L1150 915 L1150 840"/>
+
+  <!-- Main to Client; routed around the diagram -->
+  <path class="use" d="M700 165 L35 165 L35 1440 L300 1440 L300 1470"/>
+  <rect x="43" y="1174" width="184" height="28" rx="7" fill="#ffffff"/>
+  <text x="52" y="1194" class="relation">Main använder Client</text>
+
+  <!-- Main starts Server; routed around the right edge -->
+  <path class="use" d="M1100 165 L1760 165 L1760 1440 L900 1440 L900 1470"/>
+  <rect x="1560" y="1174" width="190" height="28" rx="7" fill="#ffffff"/>
+  <text x="1568" y="1194" class="relation">Main startar Server</text>
+
+  <!-- Network flow -->
+  <path class="use" d="M520 1555 L640 1555"/>
+  <text x="580" y="1540" text-anchor="middle" class="relation">ansluter till</text>
+  <path class="use" d="M1160 1555 L1280 1555"/>
+  <text x="1220" y="1540" text-anchor="middle" class="relation">sparar / läser</text>
+
+  <!-- Main -->
+  <g>
+    <rect x="700" y="110" width="400" height="95" class="card" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="900" y="145" text-anchor="middle" class="name">Main</text>
+    <line x1="716" y1="158" x2="1084" y2="158" class="divider"/>
+    <text x="900" y="185" text-anchor="middle" class="body">main() · meny · spelarens inmatning</text>
+  </g>
+
+  <!-- ComputerPlayer -->
+  <g>
+    <rect x="80" y="270" width="430" height="170" class="card" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="295" y="306" text-anchor="middle" class="name">ComputerPlayer</text>
+    <line x1="98" y1="320" x2="492" y2="320" class="divider"/>
+    <text x="105" y="351" class="body">chooseCharacter(): Character</text>
+    <text x="105" y="382" class="body">chooseAction(boolean): ActionType</text>
+    <text x="105" y="415" class="body">Slumpar datorns karaktär och handling</text>
+  </g>
+
+  <!-- Game -->
+  <g>
+    <rect x="640" y="250" width="510" height="190" class="card" fill="#dcfce7" stroke="#15803d"/>
+    <text x="895" y="286" text-anchor="middle" class="name">Game</text>
+    <line x1="658" y1="300" x2="1132" y2="300" class="divider"/>
+    <text x="665" y="331" class="body">player · computer · computerPlayer</text>
+    <text x="665" y="362" class="body">play(Scanner, PrintStream): GameResult</text>
+    <text x="665" y="393" class="body">readPlayerAction() · performAction()</text>
+    <text x="665" y="424" class="body">printStatus() · turordning och vinnare</text>
+  </g>
+
+  <!-- ActionType -->
+  <g>
+    <rect x="1280" y="280" width="440" height="125" class="card" fill="#ede9fe" stroke="#6d28d9"/>
+    <text x="1500" y="316" text-anchor="middle" class="name">ActionType</text>
+    <text x="1500" y="342" text-anchor="middle" class="stereotype">«enum»</text>
+    <line x1="1298" y1="352" x2="1702" y2="352" class="divider"/>
+    <text x="1500" y="383" text-anchor="middle" class="body">ATTACK · SPECIAL</text>
+  </g>
+
+  <!-- Character -->
+  <g>
+    <rect x="650" y="500" width="500" height="340" class="card" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="900" y="538" text-anchor="middle" class="name">Character</text>
+    <text x="900" y="563" text-anchor="middle" class="stereotype">«abstract basklass»</text>
+    <line x1="670" y1="578" x2="1130" y2="578" class="divider"/>
+    <text x="680" y="610" class="body">maxHp · hp · minimumDamage</text>
+    <text x="680" y="639" class="body">maximumDamage · defending</text>
+    <line x1="670" y1="655" x2="1130" y2="655" class="divider"/>
+    <text x="680" y="688" class="body">getHp() · getMaxHp() · isAlive()</text>
+    <text x="680" y="717" class="body">getType() · attack(opponent)</text>
+    <text x="680" y="746" class="body">receiveDamage(damage) · heal(amount)</text>
+    <text x="680" y="775" class="body">prepareDefend()</text>
+    <text x="900" y="816" text-anchor="middle" class="stereotype">Innehåller gemensamma HP- och attackregler</text>
+  </g>
+
+  <!-- SpecialAbility -->
+  <g>
+    <rect x="1280" y="545" width="440" height="150" class="card" fill="#f3e8ff" stroke="#7e22ce"/>
+    <text x="1500" y="584" text-anchor="middle" class="name">SpecialAbility</text>
+    <text x="1500" y="611" text-anchor="middle" class="stereotype">«interface»</text>
+    <line x1="1298" y1="624" x2="1702" y2="624" class="divider"/>
+    <text x="1500" y="660" text-anchor="middle" class="body">useSpecial(Character): String</text>
+  </g>
+
+  <!-- Character implementations -->
+  <g>
+    <rect x="80" y="980" width="440" height="190" class="card" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="300" y="1018" text-anchor="middle" class="name">Warrior</text>
+    <text x="300" y="1044" text-anchor="middle" class="stereotype">extends Character</text>
+    <line x1="98" y1="1058" x2="502" y2="1058" class="divider"/>
+    <text x="105" y="1090" class="body">120 HP · vanlig attack 5–15</text>
+    <text x="105" y="1122" class="body">SPECIAL: försvar mot nästa attack</text>
+    <text x="105" y="1152" class="body">useSpecial(opponent)</text>
+  </g>
+
+  <g>
+    <rect x="680" y="980" width="440" height="190" class="card" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="900" y="1018" text-anchor="middle" class="name">Mage</text>
+    <text x="900" y="1044" text-anchor="middle" class="stereotype">extends Character</text>
+    <line x1="698" y1="1058" x2="1102" y2="1058" class="divider"/>
+    <text x="705" y="1090" class="body">90 HP · vanlig attack 8–18</text>
+    <text x="705" y="1122" class="body">SPECIAL: läker upp till 15 HP</text>
+    <text x="705" y="1152" class="body">useSpecial(opponent)</text>
+  </g>
+
+  <g>
+    <rect x="1280" y="980" width="440" height="190" class="card" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="1500" y="1018" text-anchor="middle" class="name">Ranger</text>
+    <text x="1500" y="1044" text-anchor="middle" class="stereotype">extends Character</text>
+    <line x1="1298" y1="1058" x2="1702" y2="1058" class="divider"/>
+    <text x="1305" y="1090" class="body">105 HP · vanlig attack 6–16</text>
+    <text x="1305" y="1122" class="body">SPECIAL: Precise Shot 12–20</text>
+    <text x="1305" y="1152" class="body">useSpecial(opponent)</text>
+  </g>
+
+  <!-- Result model -->
+  <g>
+    <rect x="650" y="1215" width="500" height="165" class="card" fill="#fef3c7" stroke="#b45309"/>
+    <text x="900" y="1253" text-anchor="middle" class="name">GameResult</text>
+    <text x="900" y="1279" text-anchor="middle" class="stereotype">«record»</text>
+    <line x1="670" y1="1293" x2="1130" y2="1293" class="divider"/>
+    <text x="680" y="1325" class="body">playerName · playerCharacter</text>
+    <text x="680" y="1355" class="body">computerCharacter · winner · rounds</text>
+  </g>
+
+  <!-- Client, Server and ResultStore -->
+  <g>
+    <rect x="80" y="1470" width="440" height="170" class="card" fill="#cffafe" stroke="#0e7490"/>
+    <text x="300" y="1508" text-anchor="middle" class="name">Client</text>
+    <line x1="98" y1="1522" x2="502" y2="1522" class="divider"/>
+    <text x="105" y="1554" class="body">saveResult(GameResult)</text>
+    <text x="105" y="1586" class="body">getHistory(): List&lt;GameResult&gt;</text>
+    <text x="105" y="1618" class="body">Kodar via ResultStore · socket</text>
+  </g>
+
+  <g>
+    <rect x="640" y="1470" width="520" height="170" class="card" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="900" y="1508" text-anchor="middle" class="name">Server</text>
+    <line x1="660" y1="1522" x2="1140" y2="1522" class="divider"/>
+    <text x="670" y="1554" class="body">start() · acceptClients()</text>
+    <text x="670" y="1586" class="body">handleClient() · processRequest()</text>
+    <text x="670" y="1618" class="body">En separat tråd hanterar varje klient</text>
+  </g>
+
+  <g>
+    <rect x="1280" y="1470" width="440" height="170" class="card" fill="#ffe4e6" stroke="#be123c"/>
+    <text x="1500" y="1508" text-anchor="middle" class="name">ResultStore</text>
+    <line x1="1298" y1="1522" x2="1702" y2="1522" class="divider"/>
+    <text x="1305" y="1554" class="body">save(GameResult)</text>
+    <text x="1305" y="1586" class="body">readAll(): List&lt;GameResult&gt;</text>
+    <text x="1305" y="1618" class="body">Path · Files · encode() / decode()</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="80" y="1670" width="1640" height="70" class="guide"/>
+  <text x="110" y="1699" class="relation">Heldragen pil: använder eller anropar</text>
+  <text x="600" y="1699" class="relation">Öppen triangel: arv (pekar mot Character)</text>
+  <text x="1180" y="1699" class="relation">Streckad triangel: implementerar interface</text>
+  <text x="110" y="1725" class="body">Färger grupperar roller: meny/spel · karaktärer · nätverk · lagring. De beskriver inte olika behörigheter.</text>
+</svg>
